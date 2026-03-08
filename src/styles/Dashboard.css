@@ -1,0 +1,104 @@
+.page,
+.page-card {
+  padding: 40px;
+  background: linear-gradient(135deg,#f5f7ff,#eef2ff);
+  min-height: 100vh;
+}
+.page h1,
+.page-card h2 {
+  text-align: center;
+  color: #4a4a8a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.page-card p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+.card-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+.card,
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover,
+.box:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.card::before,
+.box::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle,#a3a3f5 0%,transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card:hover::before,
+.box:hover::before {
+  opacity: 0.08;
+}
+.card h3,
+.box h3 {
+  color: #4a4a8a;
+  margin-bottom: 10px;
+}
+.card p,
+.box p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.action-btn,
+.primary-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#6c6cf0,#4a6cf7);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.action-btn:hover,
+.primary-btn:hover {
+  transform: scale(1.07);
+  background: linear-gradient(135deg,#4a4a8a,#6c6cf0);
+}
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+@media (max-width:768px) {
+
+  .page,
+  .page-card {
+    padding: 25px;
+  }
+
+  .card-grid,
+  .grid {
+    gap: 18px;
+  }
+
+}
